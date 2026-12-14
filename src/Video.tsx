@@ -496,11 +496,11 @@ const DekorJalan: React.FC = () => (
       <pointLight position={[0, 0, 0.25]} intensity={2.5} distance={3.5} color="#ffd9a0" />
     </group>)}
     {/* rambat daun mengelilingi pintu */}
-    {Array.from({length: 42}).map((_, i) => { const u = rnd(i * 7), sisi = i % 3;
+    {Array.from({length: 80}).map((_, i) => { const u = rnd(i * 7), sisi = i % 3;
       const x = sisi === 0 ? -0.18 + rnd(i) * 0.22 : sisi === 1 ? 1.28 + rnd(i) * 0.22 : -0.1 + u * 1.5;
       const y = sisi === 2 ? 2.55 + rnd(i * 3) * 0.35 : 0.3 + u * 2.3;
       return <mesh key={i} position={[x, y, 0.10 + rnd(i * 5) * 0.12]} scale={[1.2, 0.8, 0.6]} castShadow>
-        <sphereGeometry args={[0.09 + rnd(i * 11) * 0.07, 9, 7]} /><M c={['#2e6b4a', '#387a52', '#24543c', '#458a5c'][i % 4]} flat /></mesh>; })}
+        <sphereGeometry args={[0.055 + rnd(i * 11) * 0.045, 9, 7]} /><M c={['#2e6b4a', '#387a52', '#24543c', '#458a5c'][i % 4]} flat /></mesh>; })}
     {Array.from({length: 12}).map((_, i) => <mesh key={'b' + i} position={[-0.1 + rnd(i * 13) * 1.6, 0.7 + rnd(i * 17) * 2.1, 0.24]}>
       <sphereGeometry args={[0.038, 8, 6]} /><M c={i % 2 ? '#e85d6a' : '#f2c96e'} /></mesh>)}
     <Peti p={[-2.15, 0.26, 0.75]} ry={0.3} /><Peti p={[-2.05, 0.78, 0.70]} s={0.78} ry={-0.15} />
@@ -514,7 +514,7 @@ const DekorJalan: React.FC = () => (
 const DekorMesir: React.FC = () => (
   <group>
     {/* kolom hieroglif foreground + ambang + cakram matahari */}
-    {[-2.95, 3.25].map((x) => <group key={x} position={[x, 0, 0.9]}>
+    {[-2.35, 2.75].map((x) => <group key={x} position={[x, 0, 0.7]}>
       <Box p={[0, 0.18, 0]} s={[0.85, 0.36, 0.85]} c="#a87f4e" />
       <mesh position={[0, 2.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.34, 0.40, 3.6, 18]} /><M map={hieroTex()} /></mesh>
       <Cyl p={[0, 4.10, 0]} rt={0.55} rb={0.34} h={0.42} c="#175e5a" />
@@ -523,8 +523,8 @@ const DekorMesir: React.FC = () => (
     <group position={[0.3, 3.55, -0.35]}>
       <Cakram p={[0, 0, 0]} r={0.34} d={0.09} c="#e8b23f" rough={0.3} />
       {[-1, 1].map((d) => <group key={d} scale={[d, 1, 1]}>
-        {[0, 1, 2].map((i) => <mesh key={i} position={[0.75 + i * 0.1, 0.05 - i * 0.13, -0.02]} rotation={[0, 0, 0.18 - i * 0.16]} scale={[1, 0.32, 0.18]} castShadow>
-          <sphereGeometry args={[0.72 - i * 0.12, 14, 10]} /><M c={['#1d4e7a', '#175e5a', '#c9973f'][i]} flat /></mesh>)}
+        {[0, 1, 2].map((i) => <mesh key={i} position={[0.58 + i * 0.07, 0.04 - i * 0.10, -0.02]} rotation={[0, 0, 0.18 - i * 0.16]} scale={[1, 0.32, 0.18]} castShadow>
+          <sphereGeometry args={[0.46 - i * 0.08, 14, 10]} /><M c={['#1d4e7a', '#175e5a', '#c9973f'][i]} flat /></mesh>)}
       </group>)}
     </group>
     {/* panji + guci pasar + keranjang */}
@@ -568,7 +568,7 @@ const Jalan: React.FC<{daun?: number; cahaya?: number}> = ({daun = 0, cahaya = 0
         <Box p={[0.8, 1.0, 0.35]} s={[0.85, 2.0, 0.12]} c="#5c4a3c" />
       </group>))}
     {/* fasad utama rendah, satu pintu + satu jendela besar */}
-    <mesh position={[0.25, 1.75, -0.35]} castShadow receiveShadow><boxGeometry args={[5.6, 3.5, 0.5]} /><meshStandardMaterial map={(() => { const t = bataTex('bataKrem', ['#c8a678','#d0ae7e','#bd9a6c','#d8b888','#c29e70']).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.6, 1); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
+    <mesh position={[0.25, 1.75, -0.35]} castShadow receiveShadow><boxGeometry args={[5.6, 3.5, 0.5]} /><meshStandardMaterial map={(() => { const t = bataTex('bataKrem', ['#c8a678','#d0ae7e','#bd9a6c','#d8b888','#c29e70']).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3.2, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
     <Box p={[0.25, 0.22, -0.06]} s={[5.6, 0.44, 0.10]} c="#b49a74" />
     <Box p={[0.25, 3.56, -0.05]} s={[5.85, 0.16, 0.85]} c="#f0e2c4" />
     <Box p={[0.25, 3.92, -0.35]} s={[5.9, 0.62, 1.5]} c="#7d6050" r={[0.38, 0, 0]} />
@@ -622,7 +622,7 @@ const MakroSet: React.FC = () => (
     {/* dinding bata per balok + dinding samping kayu: ruang nyata 3 lapis */}
     <mesh position={[0.2, 2.1, -1.35]} receiveShadow><boxGeometry args={[12, 4.8, 0.3]} />
       <meshStandardMaterial map={(() => { const t = bataTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping;
-        t.repeat.set(2.4, 1); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
+        t.repeat.set(4.5, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
     {[-4.4, 4.8].map((x, i) => <mesh key={x} position={[x, 2.1, 0.4]} rotation={[0, i ? -1.15 : 1.15, 0]} receiveShadow>
       <boxGeometry args={[5.5, 4.8, 0.25]} /><M map={papanKayuTex()} /></mesh>)}
     {/* balok langit-langit */}
@@ -648,12 +648,12 @@ const MakroSet: React.FC = () => (
     <LampuGantung p={[-0.7, 3.45, 0.7]} /><LampuGantung p={[1.9, 3.55, 0.2]} s={0.9} />
     {/* meja kerja besar foreground: papan tebal, laci, ragum, alat */}
     <group>
-      <mesh position={[0.35, 0.84, -0.12]} castShadow receiveShadow>
-        <boxGeometry args={[5.6, 0.15, 1.25]} /><M map={kayuTex()} /></mesh>
-      <Box p={[0.35, 0.72, 0.46]} s={[5.3, 0.12, 0.08]} map={kayuTex('kayuTua', '#6e4a2a')} />
+      <mesh position={[0.35, 0.84, -0.30]} castShadow receiveShadow>
+        <boxGeometry args={[5.6, 0.15, 1.05]} /><M map={kayuTex()} /></mesh>
+      <Box p={[0.35, 0.72, 0.20]} s={[5.3, 0.12, 0.08]} map={kayuTex('kayuTua', '#6e4a2a')} />
       {[-1.85, -0.65, 0.55, 1.75].map((x, i) => <group key={i}>
-        <Panel p={[x + 0.35, 0.48, 0.44]} w={1.02} h={0.34} r={0.03} d={0.06} c={i % 2 ? '#275e5c' : '#6e4a2a'} />
-        <Rod a={[x + 0.18, 0.48, 0.52]} b={[x + 0.52, 0.48, 0.52]} r={0.018} c="#c9973f" />
+        <Panel p={[x + 0.35, 0.48, 0.18]} w={1.02} h={0.34} r={0.03} d={0.06} c={i % 2 ? '#275e5c' : '#6e4a2a'} />
+        <Rod a={[x + 0.18, 0.48, 0.26]} b={[x + 0.52, 0.48, 0.26]} r={0.018} c="#c9973f" />
       </group>)}
       {[[-2.25, -0.55], [2.95, -0.55], [-2.25, 0.35], [2.95, 0.35]].map(([x, z], i) => (
         <Box key={i} p={[x, 0.38, z]} s={[0.20, 0.78, 0.20]} map={kayuTex('kayuTua', '#6e4a2a')} />))}
@@ -702,7 +702,7 @@ const MakroSet: React.FC = () => (
       <planeGeometry args={[20, 8]} /><meshStandardMaterial map={(() => { const t = lantaiKayuTex().clone();
         t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
     <mesh position={[0.2, 0.012, 1.15]} rotation={[-Math.PI / 2, 0, 0.03]} receiveShadow>
-      <planeGeometry args={[4.4, 1.9]} /><meshStandardMaterial map={karpetTex()} roughness={1} /></mesh>
+      <planeGeometry args={[3.6, 1.4]} /><meshStandardMaterial map={karpetTex()} roughness={1} /></mesh>
   </group>);
 
 // ---------- set C: Mesir ----------
@@ -784,7 +784,7 @@ const Mesir: React.FC<{pinY: number; palangX: number; kunciY: number; kunciX: nu
 // ---------- set D: meja 1861 ----------
 const Meja1861: React.FC<{m: Mech}> = ({m}) => (
   <group>
-    <mesh position={[0, 1.9, -1.15]} receiveShadow><boxGeometry args={[10, 4.2, 0.3]} /><meshStandardMaterial map={(() => { const t = bataTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.2, 1); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
+    <mesh position={[0, 1.9, -1.15]} receiveShadow><boxGeometry args={[10, 4.2, 0.3]} /><meshStandardMaterial map={(() => { const t = bataTex().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4.2, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
     <PapanKunci p={[0.35, 2.55, -0.95]} /><LampuGantung p={[-0.6, 3.4, 0.6]} /><LampuGantung p={[2.0, 3.5, 0.1]} s={0.9} /><JamDinding p={[-1.15, 3.2, -0.95]} /><SinarJendela p={[-2.2, 2.7, -0.8]} /><Peti p={[-2.8, 0.26, 1.1]} ry={0.35} /><Peti p={[3.1, 0.26, 0.9]} ry={-0.3} />
     <Jendela p={[-2.5, 2.35, -0.90]} w={1.25} h={1.7} kaca="#a8c8e0" />
     {/* rak + botol/alat besar jauh */}
@@ -845,7 +845,7 @@ const Interior: React.FC<{m: Mech; daun: number}> = ({m, daun}) => (
     <group position={[-2.18, 0, -0.55]} rotation={[0, daun, 0]}>
       <mesh position={[0.65, 1.30, 0]} castShadow receiveShadow>
         <boxGeometry args={[1.30, 2.55, 0.09]} /><M map={pintuTex()} /></mesh>
-      <group position={[0.92, 1.52, 0.10]} scale={0.34}><Silinder m={m} /></group>
+      <group position={[0.92, 1.56, 0.10]} scale={0.28}><Silinder m={m} /></group>
       <Rod a={[1.12, 0.82, 0.12]} b={[1.12, 1.18, 0.12]} r={0.022} c="#a87c34" />
     </group>
     {/* sofa rendah + bantal */}
@@ -879,7 +879,7 @@ const Interior: React.FC<{m: Mech; daun: number}> = ({m, daun}) => (
 const TepiPintu: React.FC<{m: Mech; palang: number; daun: number; cahaya: number}> = ({m, palang, daun, cahaya}) => (
   <group>
     <Cloud p={[-7, 6.8, -16]} s={1.2} /><Cloud p={[7, 7.8, -18]} s={1.4} />
-    <mesh position={[0.2, 1.85, -0.85]} receiveShadow><boxGeometry args={[9.5, 4.0, 0.35]} /><meshStandardMaterial map={(() => { const t = bataTex('bataKrem', ['#c8a678','#d0ae7e','#bd9a6c','#d8b888','#c29e70']).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.2, 1); t.needsUpdate = true; return t; })()} roughness={1} /></mesh><DekorJalan />
+    <mesh position={[0.2, 1.85, -0.85]} receiveShadow><boxGeometry args={[9.5, 4.0, 0.35]} /><meshStandardMaterial map={(() => { const t = bataTex('bataKrem', ['#c8a678','#d0ae7e','#bd9a6c','#d8b888','#c29e70']).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4.2, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh><DekorJalan />
     <Jendela p={[-2.7, 2.1, -0.62]} w={1.0} h={1.35} />
     {/* lubang pintu + cahaya interior */}
     <Box p={[0.45, 1.35, -0.62]} s={[2.75, 2.85, 0.18]} c="#d8c4a0" />
@@ -890,7 +890,7 @@ const TepiPintu: React.FC<{m: Mech; palang: number; daun: number; cahaya: number
     <group position={[-0.78, 0, -0.35]} rotation={[0, -daun, 0]}>
       <mesh position={[1.22, 1.30, 0]} castShadow receiveShadow>
         <boxGeometry args={[2.45, 2.62, 0.13]} /><M map={pintuTex()} /></mesh>
-      <group position={[1.28, 1.62, 0.12]} scale={0.46}><Silinder m={m} kam={1} /></group>
+      <group position={[1.35, 1.66, 0.12]} scale={0.36}><Silinder m={m} kam={1} /></group>
       {/* palang bergerak sepanjang lebar daun, tegak lurus sumbu kunci, ke kusen kanan */}
       <group position={[-palang * 0.62, 0, 0]}>
         <Panel p={[2.18, 1.30, 0.16]} w={1.05} h={0.20} r={0.05} d={0.12} c="#9aa6b2" rough={0.3} />
@@ -904,7 +904,7 @@ const TepiPintu: React.FC<{m: Mech; palang: number; daun: number; cahaya: number
     <Box p={[1.82, 1.30, -0.22]} s={[0.16, 0.30, 0.10]} c="#2c2118" noCast />
     <Tanaman p={[2.85, 0, 0.1]} s={1.2} />
     <mesh position={[0, 0, 2.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-      <planeGeometry args={[20, 6.5]} /><meshStandardMaterial map={(() => { const t = ubinTex().clone();
+      <planeGeometry args={[20, 6.5]} /><meshStandardMaterial map={(() => { const t = batuTex().clone();
         t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); t.needsUpdate = true; return t; })()} roughness={1} /></mesh>
   </group>);
 
@@ -966,7 +966,7 @@ const KunciPintu: React.FC<{kepalaX: number; kunciX: number; y: number; z: numbe
     </group>);
 
 function rakaMakro(t: number, grip: V3, extra?: Partial<PersonP>): PersonP {
-  return {who: 'rakaKunci', p: [grip[0] - 0.40, 0, 0.42], view: 'front', seed: 3, pace: 1.7,
+  return {who: 'rakaKunci', p: [grip[0] - 0.42, 0, 0.85], view: 'front', seed: 3, pace: 1.7,
     gaze: [0.35, 1.42, 0], gripPts: {r: grip},
     ...peran(t, [[0, 'pull', 'surprised'], [7.0, 'pull', 'neutral'], [11.95, 'walk', 'neutral'],
       [13.6, 'pull', 'worried'], [14.0, 'walk', 'worried'], [15.0, 'pull', 'worried'],
@@ -979,8 +979,8 @@ function rakaMakro(t: number, grip: V3, extra?: Partial<PersonP>): PersonP {
 function sceneAt(t: number, take: number): Shot {
   const {m, kepala, kepala2} = keadaan(t);
   const makro = (ks: Kunci2[], people?: PersonP[], extra?: React.ReactNode): Shot => { const c0 = lacak(t, ks);
-    return {cam: [c0.cam[0] - 1.05, c0.cam[1] + 0.32, Math.max(3.0, c0.cam[2] * 0.86)] as V3,
-      look: [c0.look[0] * 0.58 + 0.02, c0.look[1] + 0.16, 0] as V3, fov: (c0.fov ?? 44) + 6, cahaya: 'makro', people: people ?? [rakaMakro(t, kepala)],
+    return {cam: [c0.cam[0] - 1.05, c0.cam[1] + 0.02, Math.max(3.0, c0.cam[2] * 0.86)] as V3,
+      look: [c0.look[0] * 0.58 + 0.02, c0.look[1] + 0.30, 0] as V3, fov: (c0.fov ?? 44) + 6, cahaya: 'makro', people: people ?? [rakaMakro(t, kepala)],
     node: <group><MakroSet />
       <group position={[MX, MY, 0]} scale={MS}><Silinder m={m} /></group>
       <Tinju p={[kepala[0], kepala[1], kepala[2] + 0.07]} />{extra}</group>}; };
@@ -1017,7 +1017,7 @@ function sceneAt(t: number, take: number): Shot {
       const palangX = seg(t, [[31.35, 0], [32.55, 0.55]]);
       const g1: V3 = [-0.72, kunciY, 0.42], g2: V3 = [-0.22, kunciY + 0.02, 0.42];
       const gJ: V3 = [1.30 + palangX, 1.22, 0.32];
-      return {...lacak(t, [[28.92, [-1.2, 3.2, 11.0], [0.2, 1.35, 0], 41], [30.2, [-0.4, 2.2, 8.4], [0.15, 1.15, 0], 42], [31.4, [0.20, 1.85, 8.2], [0.20, 1.08, 0], 43], [33.46, [0.25, 1.75, 7.8], [0.25, 1.05, 0], 44]]), cahaya: 'mesir',
+      return {...lacak(t, [[28.92, [-1.6, 2.8, 8.6], [0.2, 1.45, 0], 41], [30.2, [-1.1, 2.0, 6.6], [0.15, 1.30, 0], 42], [31.4, [-0.7, 1.85, 6.2], [0.20, 1.28, 0], 43], [33.46, [-0.4, 1.75, 6.4], [0.25, 1.25, 0], 44]]), cahaya: 'mesir',
         people: [
           {who: 'rakaMesir', p: [-1.02, 0, 0.55], view: 'front', seed: 3, gaze: [0.72, 1.6, 0], gripPts: {l: g1, r: g2},
             ...peran(t, [[28.92, 'pull', 'surprised'], [30.2, 'pull', 'rage'], [31.3, 'pull', 'grin'], [32.6, 'pull', 'happy']])},
@@ -1035,7 +1035,7 @@ function sceneAt(t: number, take: number): Shot {
       const grip: V3 = [1.12 + (-1.76 + geserDari(maju)) * 0.30, 1.48 - 0.54 * 0.30, 0.28];
       const xR = seg(t, [[33.46, -0.25], [35.0, -0.15], [36.15, grip[0] - 0.62], [38.16, grip[0] - 0.62]]);
       const pegang = t >= 35.7;
-      return {...lacak(t, [[33.46, [-0.2, 1.95, 7.6], [-0.1, 1.05, 0], 43], [35.1, [0.0, 1.90, 7.0], [0.05, 1.08, 0], 44], [36.4, [0.20, 1.85, 6.2], [0.25, 1.10, 0], 44], [38.16, [0.35, 1.80, 5.8], [0.40, 1.12, 0], 44]]), cahaya: 'dalam',
+      return {...lacak(t, [[33.46, [-1.3, 1.95, 6.4], [-0.1, 1.25, 0], 43], [35.1, [-1.0, 1.90, 5.9], [0.05, 1.28, 0], 44], [36.4, [-0.7, 1.85, 5.4], [0.25, 1.30, 0], 44], [38.16, [-0.5, 1.80, 5.0], [0.40, 1.32, 0], 44]]), cahaya: 'dalam',
         people: [{who: 'rakaKunci', p: [xR, 0, 1.12], view: 'front', seed: 3, pace: 1.6,
           gaze: t < 35.5 ? [-0.85, 1.25, 0] : [1.12, 1.45, 0], gripPts: pegang ? {r: grip} : undefined,
           ...peran(t, [[33.46, 'walk', 'surprised'], [35.0, 'present', 'grin'], [35.7, 'walk', 'neutral'], [37.45, 'pull', 'grin']])}],
@@ -1050,10 +1050,10 @@ function sceneAt(t: number, take: number): Shot {
     case 12: { // kam menarik palang, baru daun membuka
       const palang = seg(t, [[58.15, 0], [59.45, 1]]);
       const daun = seg(t, [[59.75, 0], [61.02, 0.92]]);
-      const gripK: V3 = [-0.31, 1.37, 0.30];
+      const gripK: V3 = [-0.06, 1.47, 0.30];
       const dorong = sm(cl((t - 59.55) / 0.35));
       const grip = l3(gripK, [-0.10, 1.22, 0.75], dorong);
-      const xR = seg(t, [[57.62, -0.74], [59.55, -0.74], [61.02, -0.68]]);
+      const xR = seg(t, [[57.62, -0.52], [59.55, -0.52], [61.02, -0.62]]);
       return {...lacak(t, [[57.62, [0.15, 1.65, 6.4], [0.20, 1.10, 0], 44], [58.8, [0.25, 1.62, 6.0], [0.30, 1.12, 0], 44], [59.7, [0.25, 1.68, 6.2], [0.20, 1.10, 0], 43], [61.02, [-0.10, 1.72, 7.2], [0.10, 1.08, 0], 42]]), cahaya: 'luar',
         people: [{who: 'rakaKunci', p: [xR, 0, 0.62], view: 'front', seed: 3, pace: 1.7, gaze: [1.1, 1.3, 0],
           gripPts: {r: grip}, ...peran(t, [[57.62, 'pull', 'grin'], [59.55, 'walk', 'happy']])}],
@@ -1078,7 +1078,7 @@ function sceneAt(t: number, take: number): Shot {
 const CamRig: React.FC<{s: Shot}> = ({s}) => {
   const {camera} = useThree();
   const c = camera as THREE.PerspectiveCamera;
-  c.position.set(s.look[0] + (s.cam[0] - s.look[0]) * 0.86, s.look[1] + (s.cam[1] - s.look[1]) * 0.86, s.look[2] + (s.cam[2] - s.look[2]) * 0.86); c.fov = (s.fov ?? 44) + 9; c.lookAt(...s.look); c.updateProjectionMatrix();
+  c.position.set(s.look[0] + (s.cam[0] - s.look[0]) * 0.86, s.look[1] + (s.cam[1] - s.look[1]) * 0.86, s.look[2] + (s.cam[2] - s.look[2]) * 0.86); c.fov = (s.fov ?? 44) + 9; c.lookAt(s.look[0], s.look[1] + 0.10, s.look[2]); c.updateProjectionMatrix();
   return null;
 };
 const CAHAYA = {
