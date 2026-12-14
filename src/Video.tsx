@@ -514,19 +514,21 @@ const DekorJalan: React.FC = () => (
 const DekorMesir: React.FC = () => (
   <group>
     {/* kolom hieroglif foreground + ambang + cakram matahari */}
-    {[-2.05, 2.55].map((x) => <group key={x} position={[x, 0, 1.3]}>
+    {[-1.85, 2.35].map((x) => <group key={x} position={[x, 0, -0.05]}>
       <Box p={[0, 0.18, 0]} s={[0.85, 0.36, 0.85]} c="#a87f4e" />
       <mesh position={[0, 2.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.34, 0.40, 3.6, 18]} /><M map={hieroTex()} /></mesh>
       <Cyl p={[0, 4.10, 0]} rt={0.55} rb={0.34} h={0.42} c="#175e5a" />
       <Box p={[0, 4.42, 0]} s={[0.95, 0.22, 0.95]} c="#c9973f" />
     </group>)}
     <group position={[0.3, 3.18, -0.20]}>
-      <Cakram p={[0, 0, 0]} r={0.34} d={0.09} c="#e8b23f" rough={0.3} />
+      <Cakram p={[0, 0, 0]} r={0.24} d={0.09} c="#e8b23f" rough={0.3} /><Cakram p={[0, 0, 0.06]} r={0.15} d={0.03} c="#c9973f" ink={false} />
       {[-1, 1].map((d) => <group key={d} scale={[d, 1, 1]}>
         {[0, 1, 2].map((i) => <mesh key={i} position={[0.58 + i * 0.07, 0.04 - i * 0.10, -0.02]} rotation={[0, 0, 0.18 - i * 0.16]} scale={[1, 0.32, 0.18]} castShadow>
           <sphereGeometry args={[0.46 - i * 0.08, 14, 10]} /><M c={['#1d4e7a', '#175e5a', '#c9973f'][i]} flat /></mesh>)}
       </group>)}
     </group>
+    {[-0.72, 1.32].map((x) => <mesh key={x} position={[x, 1.30, -0.22]} castShadow receiveShadow>
+      <boxGeometry args={[0.42, 2.3, 0.08]} /><M map={hieroTex()} /></mesh>)}
     {/* panji + guci pasar + keranjang */}
     {[-1.75, 2.35].map((x, j) => <group key={x} position={[x, 0, 0.25]}>
       <Cyl p={[0, 1.9, 0]} rt={0.035} h={3.8} c="#5a3a22" />
@@ -727,8 +729,8 @@ const Mesir: React.FC<{pinY: number; palangX: number; kunciY: number; kunciX: nu
       <coneGeometry args={[3.4, 2.7, 4]} /><M c="#cbb28e" flat /></mesh>
     <mesh position={[8, 0.5, -11]} scale={[1, 0.22, 0.5]}><sphereGeometry args={[5, 20, 12]} /><M c="#dec294" /></mesh>
     <mesh position={[-3, 0.35, -9]} scale={[1, 0.18, 0.45]}><sphereGeometry args={[6, 20, 12]} /><M c="#e4c89a" /></mesh>
-    <Palem p={[-4.4, 0, -2.2]} s={1.05} miring={0.10} />
-    <Palem p={[4.8, 0, -2.8]} s={0.9} miring={-0.14} />
+    <Palem p={[-3.0, 0, -1.6]} s={1.0} miring={0.10} />
+    <Palem p={[3.4, 0, -1.8]} s={0.9} miring={-0.14} />
     {/* dinding bata lumpur rendah + gerbang kayu */}
     <Box p={[-3.1, 1.25, -0.55]} s={[4.4, 2.5, 0.5]} map={bataLumpurTex()} />
     <Box p={[3.6, 1.25, -0.55]} s={[4.2, 2.5, 0.5]} map={bataLumpurTex()} />
