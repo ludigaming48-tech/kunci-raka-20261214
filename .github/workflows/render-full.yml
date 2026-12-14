@@ -1,0 +1,23 @@
+name: render-full-kunci
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"seg": "seg-00", "frames": "0-195"}, {"seg": "seg-01", "frames": "196-390"}, {"seg": "seg-02", "frames": "391-586"}, {"seg": "seg-03", "frames": "587-782"}, {"seg": "seg-04", "frames": "783-977"}, {"seg": "seg-05", "frames": "978-1173"}, {"seg": "seg-06", "frames": "1174-1369"}, {"seg": "seg-07", "frames": "1370-1565"}, {"seg": "seg-08", "frames": "1566-1760"}, {"seg": "seg-09", "frames": "1761-1956"}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: |
+          mkdir -p out
+          time npx remotion render src/index.ts Video out/${{ matrix.seg }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4 --muted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.seg }}
+          path: out/${{ matrix.seg }}.mp4
