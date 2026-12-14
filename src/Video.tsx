@@ -729,7 +729,7 @@ function sceneAt(t: number, take: number): Shot {
       const mm: Mech = {pin: 'benar', maju, putar: 0,
         kunci: {j: 'benar', geser: geserDari(maju), dalamInti: true}};
       const grip: V3 = [1.12 + (-1.76 + geserDari(maju)) * 0.30, 1.48 - 0.54 * 0.30, 0.28];
-      const xR = seg(t, [[33.46, -0.25], [35.0, -0.15], [36.15, grip[0] - 0.42], [38.16, grip[0] - 0.42]]);
+      const xR = seg(t, [[33.46, -0.25], [35.0, -0.15], [36.15, grip[0] - 0.62], [38.16, grip[0] - 0.62]]);
       const pegang = t >= 35.7;
       return {...lacak(t, [[33.46, [-0.2, 1.95, 7.6], [-0.1, 1.05, 0], 43], [35.1, [0.0, 1.90, 7.0], [0.05, 1.08, 0], 44], [36.4, [0.20, 1.85, 6.2], [0.25, 1.10, 0], 44], [38.16, [0.35, 1.80, 5.8], [0.40, 1.12, 0], 44]]), cahaya: 'dalam',
         people: [{who: 'rakaKunci', p: [xR, 0, 1.12], view: 'front', seed: 3, pace: 1.6,
