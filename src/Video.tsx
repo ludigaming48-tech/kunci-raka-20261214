@@ -514,13 +514,13 @@ const DekorJalan: React.FC = () => (
 const DekorMesir: React.FC = () => (
   <group>
     {/* kolom hieroglif foreground + ambang + cakram matahari */}
-    {[-2.35, 2.75].map((x) => <group key={x} position={[x, 0, 0.7]}>
+    {[-2.05, 2.55].map((x) => <group key={x} position={[x, 0, 1.3]}>
       <Box p={[0, 0.18, 0]} s={[0.85, 0.36, 0.85]} c="#a87f4e" />
       <mesh position={[0, 2.15, 0]} castShadow receiveShadow><cylinderGeometry args={[0.34, 0.40, 3.6, 18]} /><M map={hieroTex()} /></mesh>
       <Cyl p={[0, 4.10, 0]} rt={0.55} rb={0.34} h={0.42} c="#175e5a" />
       <Box p={[0, 4.42, 0]} s={[0.95, 0.22, 0.95]} c="#c9973f" />
     </group>)}
-    <group position={[0.3, 3.55, -0.35]}>
+    <group position={[0.3, 3.18, -0.20]}>
       <Cakram p={[0, 0, 0]} r={0.34} d={0.09} c="#e8b23f" rough={0.3} />
       {[-1, 1].map((d) => <group key={d} scale={[d, 1, 1]}>
         {[0, 1, 2].map((i) => <mesh key={i} position={[0.58 + i * 0.07, 0.04 - i * 0.10, -0.02]} rotation={[0, 0, 0.18 - i * 0.16]} scale={[1, 0.32, 0.18]} castShadow>
@@ -823,7 +823,7 @@ const Meja1861: React.FC<{m: Mech}> = ({m}) => (
       </group>
       {/* silinder kuningan kecil di dudukan kanan */}
       <Box p={[1.12, 1.00, 0.05]} s={[1.05, 0.14, 0.42]} c="#5a3a22" />
-      <group position={[1.12, 1.48, 0.05]} scale={0.30}><Silinder m={m} /></group>
+      <group position={[1.12, 1.55, 0.05]} scale={0.38}><Silinder m={m} /></group>
     </group>
     <mesh position={[0, 0, 2.5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[20, 8]} /><meshStandardMaterial map={(() => { const t = lantaiKayuTex().clone();
@@ -979,8 +979,8 @@ function rakaMakro(t: number, grip: V3, extra?: Partial<PersonP>): PersonP {
 function sceneAt(t: number, take: number): Shot {
   const {m, kepala, kepala2} = keadaan(t);
   const makro = (ks: Kunci2[], people?: PersonP[], extra?: React.ReactNode): Shot => { const c0 = lacak(t, ks);
-    return {cam: [c0.cam[0] - 1.05, c0.cam[1] + 0.02, Math.max(3.0, c0.cam[2] * 0.86)] as V3,
-      look: [c0.look[0] * 0.58 + 0.02, c0.look[1] + 0.30, 0] as V3, fov: (c0.fov ?? 44) + 6, cahaya: 'makro', people: people ?? [rakaMakro(t, kepala)],
+    return {cam: [c0.cam[0] - 1.05, c0.cam[1] + 0.02, Math.max(3.6, c0.cam[2] * 0.88)] as V3,
+      look: [c0.look[0] * 0.45, c0.look[1] + 0.30, 0] as V3, fov: (c0.fov ?? 44) + 6, cahaya: 'makro', people: people ?? [rakaMakro(t, kepala)],
     node: <group><MakroSet />
       <group position={[MX, MY, 0]} scale={MS}><Silinder m={m} /></group>
       <Tinju p={[kepala[0], kepala[1], kepala[2] + 0.07]} />{extra}</group>}; };
@@ -1017,7 +1017,7 @@ function sceneAt(t: number, take: number): Shot {
       const palangX = seg(t, [[31.35, 0], [32.55, 0.55]]);
       const g1: V3 = [-0.72, kunciY, 0.42], g2: V3 = [-0.22, kunciY + 0.02, 0.42];
       const gJ: V3 = [1.30 + palangX, 1.22, 0.32];
-      return {...lacak(t, [[28.92, [-1.6, 2.8, 8.6], [0.2, 1.45, 0], 41], [30.2, [-1.1, 2.0, 6.6], [0.15, 1.30, 0], 42], [31.4, [-0.7, 1.85, 6.2], [0.20, 1.28, 0], 43], [33.46, [-0.4, 1.75, 6.4], [0.25, 1.25, 0], 44]]), cahaya: 'mesir',
+      return {...lacak(t, [[28.92, [-1.2, 2.7, 8.8], [0.2, 1.50, 0], 41], [30.2, [-0.6, 2.0, 7.2], [0.15, 1.35, 0], 42], [31.4, [-0.3, 1.85, 7.0], [0.20, 1.32, 0], 43], [33.46, [0.0, 1.80, 7.0], [0.25, 1.30, 0], 44]]), cahaya: 'mesir',
         people: [
           {who: 'rakaMesir', p: [-1.02, 0, 0.55], view: 'front', seed: 3, gaze: [0.72, 1.6, 0], gripPts: {l: g1, r: g2},
             ...peran(t, [[28.92, 'pull', 'surprised'], [30.2, 'pull', 'rage'], [31.3, 'pull', 'grin'], [32.6, 'pull', 'happy']])},
@@ -1032,7 +1032,7 @@ function sceneAt(t: number, take: number): Shot {
       const maju = seg(t, [[36.15, 0.55], [37.45, 0.95]]);
       const mm: Mech = {pin: 'benar', maju, putar: 0,
         kunci: {j: 'benar', geser: geserDari(maju), dalamInti: true}};
-      const grip: V3 = [1.12 + (-1.76 + geserDari(maju)) * 0.30, 1.48 - 0.54 * 0.30, 0.28];
+      const grip: V3 = [1.12 + (-1.76 + geserDari(maju)) * 0.38, 1.55 - 0.54 * 0.38, 0.28];
       const xR = seg(t, [[33.46, -0.25], [35.0, -0.15], [36.15, grip[0] - 0.62], [38.16, grip[0] - 0.62]]);
       const pegang = t >= 35.7;
       return {...lacak(t, [[33.46, [-1.3, 1.95, 6.4], [-0.1, 1.25, 0], 43], [35.1, [-1.0, 1.90, 5.9], [0.05, 1.28, 0], 44], [36.4, [-0.7, 1.85, 5.4], [0.25, 1.30, 0], 44], [38.16, [-0.5, 1.80, 5.0], [0.40, 1.32, 0], 44]]), cahaya: 'dalam',
