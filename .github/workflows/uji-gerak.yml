@@ -1,0 +1,30 @@
+name: uji-gerak-kunci
+on:
+  workflow_dispatch:
+    inputs:
+      segmen:
+        description: 'JSON daftar segmen [{seg, frames}]'
+        required: true
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(inputs.segmen) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render uji gerak
+        run: |
+          mkdir -p out
+          time npx remotion render src/index.ts Video out/${{ matrix.seg }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4 --muted
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uji-${{ matrix.seg }}
+          path: out/${{ matrix.seg }}.mp4
